@@ -1,5 +1,5 @@
 # 由 githup App 生成（Android Gradle）· 2026-12-19
-# 修改说明：首次生成，未做改动
+# 修改说明：修复 Set version 步骤中 sed 正则误伤 archivesName 字符串内 versionName 引用的问题，改为锚定行首赋值模式
 # 每个步骤都带注释，可直接修改；改完请在上方填写修改说明再保存。
 
 name: Build APK
@@ -43,8 +43,8 @@ jobs:
           VC: ${{ github.event.inputs.version_code }}
         run: |
           for f in $(find . -name "build.gradle" -o -name "build.gradle.kts"); do
-            sed -i -E "s/versionName.*/versionName = \"$VN\"/" "$f"
-            sed -i -E "s/versionCode.*/versionCode = $VC/" "$f"
+            sed -i -E "s/^([[:space:]]*)versionName[[:space:]]*=.*/\1versionName = \"$VN\"/" "$f"
+            sed -i -E "s/^([[:space:]]*)versionCode[[:space:]]*=.*/\1versionCode = $VC/" "$f"
           done
           echo "版本已设为 $VN ($VC)"
 
